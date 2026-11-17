@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BIT235 Spring Boot Homework</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        nav {
+            background: #1e3c72;
+            color: white;
+            padding: 18px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            margin-left: 28px;
+            font-size: 15px;
+        }
+        .banner {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            text-align: center;
+            padding: 90px 20px;
+        }
+        .banner h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+        .banner p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+        .content {
+            max-width: 1000px;
+            margin: 60px auto;
+            padding: 0 20px;
+            display: flex;
+            gap: 30px;
+        }
+        .card {
+            flex: 1;
+            background: #f5f7fa;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+        }
+        .card h3 {
+            color: #1e3c72;
+            margin-bottom: 12px;
+            font-size: 20px;
+        }
+        .card p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        footer {
+            background: #f0f2f5;
+            text-align: center;
+            padding: 25px;
+            color: #888;
+            font-size: 13px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">BIT235 OOP Coursework</div>
+        <div class="nav-menu">
+            <a href="#">Home</a>
+            <a href="#">Project</a>
+            <a href="#">Tech Stack</a>
+            <a href="#">About</a>
+        </div>
+    </nav>
+
+    <div class="banner">
+        <h1>Spring Boot Web Application</h1>
+        <p>Web Project Development based on Spring Boot + Thymeleaf</p>
+    </div>
+
+    <div class="content">
+        <div class="card">
+            <h3>Backend Technology</h3>
+            <p>Spring Boot 4.0.9<br>Java 21<br>Maven Project Management</p>
+        </div>
+        <div class="card">
+            <h3>Frontend Template</h3>
+            <p>Thymeleaf Template Engine<br>Static Resource Handling<br>Responsive Layout</p>
+        </div>
+        <div class="card">
+            <h3>Development Tools</h3>
+            <p>VS Code<br>Spring Boot Extensions<br>DevTools Hot Reload</p>
+        </div>
+    </div>
+
+    <footer>
+        Fuzhou Melbourne Polytechnic · BIT235 Object Oriented Programming
+    </footer>
+</body>
+</html>
