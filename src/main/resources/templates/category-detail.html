@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="'Category: ' + ${category.name}">Category</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div th:replace="~{fragments :: nav}"></div>
+
+    <div class="container">
+        <h1 class="page-title" th:text="'Articles in ' + ${category.name}"></h1>
+        <p class="page-subtitle" th:text="${category.description}"></p>
+
+        <div th:each="article : ${articles}" class="article-card">
+            <h3><a th:href="@{/article/{id}(id=${article.id})}" th:text="${article.title}"></a></h3>
+            <div class="article-meta">Created: <span th:text="${article.createDate}"></span></div>
+            <p th:text="${articleService.getContentPreview(article.content)}"></p>
+            <a th:href="@{/article/{id}(id=${article.id})}" class="read-more">Read more &gt;&gt;</a>
+        </div>
+    </div>
+
+    <div th:replace="~{fragments :: footer}"></div>
+</body>
+</html>

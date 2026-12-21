@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Wiki - All Articles</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div th:replace="~{fragments :: nav}"></div>
+
+    <div class="container">
+        <h1 class="page-title">All articles</h1>
+        <p class="page-subtitle">Browse articles and follow a category to explore related topics</p>
+
+        <div th:each="article : ${articles}" class="article-card">
+            <h3><a th:href="@{/article/{id}(id=${article.id})}" th:text="${article.title}"></a></h3>
+            <div class="article-meta">
+                Category: <a th:href="@{/category/{id}(id=${article.categoryId})}"
+                             th:text="${categoryService.getCategoryById(article.categoryId).get().name}"></a>
+            </div>
+            <p th:text="${articleService.getContentPreview(article.content)}"></p>
+            <a th:href="@{/article/{id}(id=${article.id})}" class="read-more">Read article</a>
+        </div>
+    </div>
+
+    <div th:replace="~{fragments :: footer}"></div>
+</body>
+</html>

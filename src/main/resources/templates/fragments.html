@@ -1,0 +1,29 @@
+<!--
+    Reusable page fragments: navigation bar and footer
+    Name: Qiu QuanZhang
+    Student ID:S1580571
+-->
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<!-- Navigation fragment -->
+<nav th:fragment="nav" class="navbar">
+    <div class="nav-container">
+        <a href="/" class="nav-logo">Wiki</a>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/articles">Articles</a>
+            <a href="/categories">Categories</a>
+            <a href="/admin/articles">Admin</a>
+            <a th:if="${session.loggedInUser}" href="/logout">Logout</a>
+            <a th:unless="${session.loggedInUser}" href="/login">Sign in</a>
+        </div>
+    </div>
+</nav>
+
+<!-- Footer fragment -->
+<footer th:fragment="footer" class="footer">
+    <p>Web Master: Qiu QuanZhang | BIT235 Wiki Application</p>
+</footer>
+
+</html>

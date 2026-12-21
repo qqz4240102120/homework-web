@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin - Manage Articles</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div th:replace="~{fragments :: nav}"></div>
+
+    <div class="container">
+        <div class="admin-header">
+            <h1 class="page-title" style="margin:0;">Manage Articles</h1>
+            <div>
+                <a href="/admin/categories/new" class="btn btn-secondary" style="margin-right:10px;">+ Create category</a>
+                <a href="/admin/articles/new" class="btn btn-primary">+ Create article</a>
+            </div>
+        </div>
+
+        <div th:if="${message}" class="success-message">
+            <span th:text="${message}"></span>
+        </div>
+
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Article Title</th>
+                    <th>Category</th>
+                    <th>Created Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="article : ${articles}">
+                    <td th:text="${article.id}"></td>
+                    <td th:text="${article.title}"></td>
+                    <td th:text="${categoryService.getCategoryById(article.categoryId).get().name}"></td>
+                    <td th:text="${article.createDate}"></td>
+                    <td class="action-btns">
+                        <a th:href="@{/admin/articles/edit/{id}(id=${article.id})}" class="btn btn-primary">Edit</a>
+                        <a th:href="@{/admin/articles/delete/{id}(id=${article.id})}" class="btn btn-danger">Delete</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div th:replace="~{fragments :: footer}"></div>
+</body>
+</html>
